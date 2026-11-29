@@ -150,6 +150,95 @@ def news_leads(stats):
             stats["errors"].append("News RSS: "+str(exc)[:150])
     return list(leads.values())[:60]
 
+
+# Third-party platforms: fetch publicly accessible listings and keep only
+# INDIVIDUAL vacancy links. A visible card is not evidence the vacancy is open.
+PLATFORM_SEARCHES = {
+ "JobsDB": [
+  "https://hk.jobsdb.com/%E4%B8%AD%E6%96%87%E6%95%99%E5%B8%AB-jobs",
+  "https://hk.jobsdb.com/%E6%99%AE%E9%80%9A%E8%A9%B1%E6%95%99%E5%B8%AB-jobs",
+  "https://hk.jobsdb.com/%E4%B8%AD%E5%9C%8B%E8%AA%9E%E6%96%87-jobs",
+  "https://hk.jobsdb.com/%E4%B8%AD%E6%96%87%E7%A7%91%E6%95%99%E5%B8%AB-jobs",
+ ],
+ "明報JUMP": [
+  "https://jump.mingpao.com/m/job",
+  "https://jump.mingpao.com/m/job/preferred/education/teacher",
+  "https://jump.mingpao.com/job/search/Jobs?JobAreaID%5B0%5D=10-2&OrderIn=D&SortBy=1",
+  "https://jump.mingpao.com/job/search/Jobs?JobAreaID%5B0%5D=10-0&OrderIn=D&SortBy=1",
+ ],
+ "CTgoodjobs": [
+  "https://jobs.ctgoodjobs.hk/zh/jobs/chinese-teacher-jobs",
+  "https://www.ctgoodjobs.hk/Jobs?keyword=%E4%B8%AD%E6%96%87%E6%95%99%E5%B8%AB",
+  "https://jobs.ctgoodjobs.hk/zh/jobs/mandarin-teacher-jobs",
+ ],
+}
+RELEVANT = re.compile(r"中文|中國語文|普通話|Chinese teacher|Chinese language|Mandarin teacher",re.I)
+TEACHING = re.compile(r"教師|老師|教學助理|學位教師|代課|teacher|teaching assistant",re.I)
+EXCLUDE = re.compile(r"幼稚園|幼兒園|幼教|playgroup|補習|補習社|教育中心|教學中心|課程中心|導師|tutor|tutorial|kindergarten|preschool|nursery",re.I)
+SCHOOL = re.compile(r"小學|中學|書院|學校|國際學校|college|school|academy",re.I)
+def individual_link(source,url):
+    parsed=urllib.parse.urlparse(url)
+    host=parsed.netloc.lower()
+    path=parsed.path
+    if source=="JobsDB":
+        return host.endswith("jobsdb.com") and bool(re.search(r"/(?:job|zh/job)/\d{5,}",path))
+    if source=="明報JUMP":
+        return host.endswith("mingpao.com") and bool(re.search(r"/(?:m/job/detail/Jobs|job/detail/Jobs)/",path))
+    if source=="CTgoodjobs":
+        return ("ctgoodjobs.hk" in host and bool(re.search(r"/(?:job|jobs)/[^/?]+",path,re.I))
+                and not re.search(r"/(?:zh/)?jobs/[^/]+-jobs/?$",path,re.I))
+    return False
+
+def platform_jobs(stats):
+    results={}
+    stats["platforms"]={}
+    for name,urls in PLATFORM_SEARCHES.items():
+        health={"pages_ok":0,"links_found":0,"kept":0,"errors":[]}
+        for listing in urls:
+            try:
+                soup=BeautifulSoup(fetch(listing,timeout=22),"html.parser")
+                health["pages_ok"]+=1
+                if any(x in soup.get_text(" ",strip=True).lower() for x in ["enable javascript to continue","access denied","captcha"]):
+                    health["errors"].append("Possible access restriction: "+listing)
+                    continue
+                for a in soup.select("a[href]"):
+                    target=urllib.parse.urljoin(listing,a.get("href","")).split("#")[0]
+                    if not individual_link(name,target):continue
+                    health["links_found"]+=1
+                    title=a.get_text(" ",strip=True)
+                    parent=a
+                    for _ in range(3):
+                        if parent.parent:parent=parent.parent
+                    card=parent.get_text(" ",strip=True)[:850]
+                    if not RELEVANT.search(title) or not TEACHING.search(title):continue
+                    if EXCLUDE.search(title):continue
+                    # Screening: only titles indicating school education or nearby school context.
+                    if not (SCHOOL.search(title) or SCHOOL.search(card)):continue
+                    # No invented school, deadline, qualifications or opening status.
+                    key=hashlib.sha256((name+"|"+target).encode()).hexdigest()[:14]
+                    if key in results:continue
+                    school="學校待核實"
+                    # JobsDB cards often have employer in a semantic 'at ...' string.
+                    match=re.search(r"\bat\s+([^·|]{4,110})",card,re.I)
+                    if match and SCHOOL.search(match.group(1)):
+                        school=match.group(1).strip()[:90]
+                    results[key]={
+                      "id":"platform-"+key,"school":school,"title":title[:170],
+                      "level":"小学" if re.search(r"小學|primary",title+" "+card,re.I) else "中学" if re.search(r"中學|secondary",title+" "+card,re.I) else "其他",
+                      "source":name+" · 列表線索（未核實開放）",
+                      "platform":name,"posted_at":"","first_seen":TODAY.isoformat(),
+                      "deadline":"","status":"未核實","employment":"待核實",
+                      "description":"招聘平台列表中發現的個別職位；尚未核實招聘截止日期、學校身分、教師資格及是否仍接受申請。請打開原始職位網址。"
+                      +" 檢索片段："+card[:340],"url":target
+                    }
+            except Exception as exc:
+                health["errors"].append(str(exc)[:160]+" "+listing)
+        health["kept"]=sum(j["platform"]==name for j in results.values())
+        stats["platforms"][name]=health
+        if health["pages_ok"]==0:
+            stats["errors"].append(name+" all list pages unavailable")
+    return list(results.values())[:120]
+
 existing={"jobs":[]}
 if DEST.exists():
     try: existing=json.loads(DEST.read_text(encoding="utf-8"))
@@ -158,18 +247,19 @@ stats={"hktpost_search_pages_ok":0,"hktpost_listing_links":0,"hktpost_details_ok
        "news_queries_ok":0,"errors":[]}
 confirmed=discover_hktpost(stats)
 leads=news_leads(stats)
+platforms=platform_jobs(stats)
 # Keep confirmed third-party-platform listings only if re-checked this run.
 # Do not silently re-label failed-source cache as live vacancies.
-if not (stats["hktpost_search_pages_ok"] or stats["news_queries_ok"]):
+if not (stats["hktpost_search_pages_ok"] or stats["news_queries_ok"] or any(v["pages_ok"] for v in stats["platforms"].values())):
     raise RuntimeError("All source requests failed; refusing to overwrite dataset.")
-if not confirmed and not leads:
+if not confirmed and not leads and not platforms:
     stats["errors"].append("No qualifying current records; check source responses and filters.")
-all_jobs=confirmed+leads
+all_jobs=confirmed+platforms+leads
 all_jobs.sort(key=lambda j:(0 if j.get("deadline") else 1,j.get("deadline") or "9999",j.get("school") or ""))
 output={"updated_at":dt.datetime.now(HK).strftime("%Y-%m-%d %H:%M HKT"),
-        "collection_note":"香港教席網招聘頁直接讀取並按平台開放狀態、到期日篩選；Google News 僅提供未核實線索。JobsDB及教育局未直接完整採集。",
+        "collection_note":"香港教席網按平台狀態及日期篩選；JobsDB、明報JUMP、CTgoodjobs直接檢索公開列表中的個別職位網址，但僅屬未核實線索。各網站可能限制存取，不能保證完整；新聞 RSS 亦僅作補充。",
         "stats":stats, "jobs":all_jobs}
 DEST.parent.mkdir(parents=True,exist_ok=True)
 DEST.write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding="utf-8")
-print("Collected",len(confirmed),"HKTPost platform listings and",len(leads),"unverified news leads")
+print("Collected",len(confirmed),"HKTPost platform listings,",len(platforms),"platform listing leads, and",len(leads),"news leads")
 print("Source checks:",json.dumps(stats,ensure_ascii=False)[:1500])
