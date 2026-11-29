@@ -1,6 +1,5 @@
-"""Hong Kong school Chinese teacher vacancies.
-Direct HKTPost listing/detail pages + Google News leads (unverified).
-Never label a search lead as a verified open position.
+"""Hong Kong Chinese teacher vacancies from five user-approved sites ONLY.
+Listings without credible current status must not be presented as open.
 """
 import datetime as dt
 import hashlib
@@ -10,7 +9,6 @@ import re
 import time
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -23,13 +21,6 @@ SOURCES = [
     "https://www.hktpost.com/search/?level=%E4%B8%AD%E5%AD%B8&subject=%E4%B8%AD%E6%96%87",
     "https://www.hktpost.com/search/?level=%E5%B0%8F%E5%AD%B8&subject=%E6%99%AE%E9%80%9A%E8%A9%B1",
     "https://www.hktpost.com/search/?classification=%E6%95%99%E5%B8%AB&subject=%E4%B8%AD%E6%96%87",
-]
-QUERIES = [
-    "香港 中文科 教師 招聘 中學",
-    "香港 小學 中文 教師 招聘",
-    "香港 中國語文 普通話 教師 招聘",
-    "site:hk.jobsdb.com 中文科教師 學校",
-    "site:edb.gov.hk 中文 普通話 教師 招聘",
 ]
 def fetch(url, timeout=16):
     req = urllib.request.Request(url, headers=HEADERS)
@@ -74,7 +65,7 @@ def parse_hktpost(url, level):
         return None
     if not ("教師" in title or "老師" in title or "教學助理" in title or "Teacher" in title or "teacher" in title):
         return None
-    if deadline < TODAY.isoformat() or posted < (TODAY - dt.timedelta(days=75)).isoformat():
+    if deadline < TODAY.isoformat():
         return None
     if status != "開放":
         return None
@@ -89,7 +80,7 @@ def parse_hktpost(url, level):
         "school": school, "title": title, "level": level,
         "source": "香港教席網 · 平台列示開放（須向學校確認）",
         "posted_at": posted, "deadline": deadline, "status": "平台列示開放",
-        "employment": "代課" if "代課" in title else "合約" if "合約" in title else "待核實",
+        "employment": "代課" if "代課" in title else "兼職" if "兼職" in title and "全職" not in title else "全職/兼職" if "兼職" in title and "全職" in title else "合約" if "合約" in title else "全職" if "全職" in title else "待核實",
         "description": ("職位："+desc+"；資格："+req+"；申請："+apply)[:1500],
         "requirements": req, "application": apply, "url": url,
     }
@@ -124,31 +115,6 @@ def discover_hktpost(stats):
             stats["errors"].append("HKTPost detail "+url+": "+str(exc)[:100])
         time.sleep(.12)
     return jobs
-
-def news_leads(stats):
-    leads={}
-    for q in QUERIES:
-        url="https://news.google.com/rss/search?"+urllib.parse.urlencode({
-            "q":q+" when:14d","hl":"zh-HK","gl":"HK","ceid":"HK:zh-Hant"})
-        try:
-            root=ET.fromstring(fetch(url))
-            stats["news_queries_ok"]+=1
-            for item in root.findall(".//item")[:35]:
-                title=(item.findtext("title") or "").strip()
-                link=(item.findtext("link") or "").strip()
-                if not link or not re.search(r"中文|中國語文|普通話|Chinese|Mandarin",title,re.I):
-                    continue
-                if not re.search(r"招聘|聘請|職位空缺|vacanc|hiring|recruit|jobs?\b|職位招聘",title,re.I):
-                    continue
-                key=hashlib.sha256(link.encode()).hexdigest()[:14]
-                leads[key]={"id":"lead-"+key,"school":"學校待核實","title":title[:160],
-                    "level":"小学" if "小學" in title else "中学" if "中學" in title else "其他",
-                    "source":"新聞搜尋線索 · 未核實","posted_at":"","deadline":"",
-                    "description":"新聞搜尋結果，不代表學校仍在招聘；請打開來源核實招聘日期、資格及申請方法。",
-                    "url":link}
-        except Exception as exc:
-            stats["errors"].append("News RSS: "+str(exc)[:150])
-    return list(leads.values())[:60]
 
 
 # Third-party platforms: fetch publicly accessible listings and keep only
@@ -214,6 +180,12 @@ def platform_jobs(stats):
                     if EXCLUDE.search(title):continue
                     # Screening: only titles indicating school education or nearby school context.
                     if not (SCHOOL.search(title) or SCHOOL.search(card)):continue
+                    if EXCLUDE.search(card) and not SCHOOL.search(title):continue
+                    age=re.search(r"(?:Listed\s+)?(\d{1,2})\s*(?:d|days?)\s*ago|(?:刊登|發佈|發布)[^\d]{0,10}(\d{1,2})\s*天前",card,re.I)
+                    hours=re.search(r"\b\d{1,2}\s*(?:hours?|hrs?|h)\s*ago|(?:今天|今日|剛剛)",card,re.I)
+                    # No explicit deadline -> require evidence that the live listing was posted <=14 days ago.
+                    if not hours and not age:continue
+                    if age and int(next(x for x in age.groups() if x))>14:continue
                     # No invented school, deadline, qualifications or opening status.
                     key=hashlib.sha256((name+"|"+target).encode()).hexdigest()[:14]
                     if key in results:continue
@@ -228,7 +200,7 @@ def platform_jobs(stats):
                       "source":name+" · 列表線索（未核實開放）",
                       "platform":name,"posted_at":"","first_seen":TODAY.isoformat(),
                       "deadline":"","status":"未核實","employment":"待核實",
-                      "description":"招聘平台列表中發現的個別職位；尚未核實招聘截止日期、學校身分、教師資格及是否仍接受申請。請打開原始職位網址。"
+                      "description":"招聘網站近期列表中發現的個別職位，截止日期未公布，無法保證仍可申請。請到原始職位核實。"
                       +" 檢索片段："+card[:340],"url":target
                     }
             except Exception as exc:
@@ -239,27 +211,67 @@ def platform_jobs(stats):
             stats["errors"].append(name+" all list pages unavailable")
     return list(results.values())[:120]
 
+
+EDB_LISTINGS=[
+ "https://www.edb.gov.hk/tc/about-edb/info/recruitment/index.html",
+ "https://www.edb.gov.hk/tc/about-edb/info/recruitment/government-schools/gps.html",
+ "https://www.edb.gov.hk/tc/about-edb/info/recruitment/government-schools/gss.html",
+]
+def edb_jobs(stats):
+    result={}
+    stats["edb"]={"pages_ok":0,"candidates":0,"kept":0,"errors":[]}
+    for page in EDB_LISTINGS:
+        try:
+            soup=BeautifulSoup(fetch(page),"html.parser")
+            stats["edb"]["pages_ok"]+=1
+            for a in soup.select("main a[href], table a[href], .content a[href]"):
+                href=urllib.parse.urljoin(page,a.get("href",""))
+                title=a.get_text(" ",strip=True)
+                row=a.find_parent("tr") or a.find_parent("li") or a.parent
+                context=row.get_text(" ",strip=True)[:1100]
+                if not (RELEVANT.search(title) or RELEVANT.search(context)):continue
+                if not TEACHING.search(title+" "+context):continue
+                if EXCLUDE.search(title+" "+context):continue
+                stats["edb"]["candidates"]+=1
+                match=re.search(r"(20\d{2})[年/-](\d{1,2})[月/-](\d{1,2})",context)
+                if not match:continue
+                try:deadline=dt.date(*map(int,match.groups()))
+                except ValueError:continue
+                if deadline<TODAY or deadline>TODAY+dt.timedelta(days=150):continue
+                if not href.startswith("https://www.edb.gov.hk/"):continue
+                key=hashlib.sha256(href.encode()).hexdigest()[:14]
+                result[key]={"id":"edb-"+key,"school":"官立學校（請查看公告）","title":title[:160] or context[:160],
+                  "level":"小学" if "小學" in context else "中学" if "中學" in context else "其他",
+                  "source":"教育局官方招聘索引 · 日期待核對","posted_at":"",
+                  "deadline":deadline.isoformat(),"status":"索引列出","employment":"待核實",
+                  "description":"教育局招聘索引連結；請核實日期究竟是否申請截止日期，以及公告正文。摘錄："+context[:400],
+                  "url":href}
+        except Exception as exc:
+            stats["edb"]["errors"].append(str(exc)[:160]+" "+page)
+    stats["edb"]["kept"]=len(result)
+    return list(result.values())
+
 existing={"jobs":[]}
 if DEST.exists():
     try: existing=json.loads(DEST.read_text(encoding="utf-8"))
     except Exception: pass
 stats={"hktpost_search_pages_ok":0,"hktpost_listing_links":0,"hktpost_details_ok":0,
-       "news_queries_ok":0,"errors":[]}
+"errors":[]}
 confirmed=discover_hktpost(stats)
-leads=news_leads(stats)
+official=edb_jobs(stats)
 platforms=platform_jobs(stats)
 # Keep confirmed third-party-platform listings only if re-checked this run.
 # Do not silently re-label failed-source cache as live vacancies.
-if not (stats["hktpost_search_pages_ok"] or stats["news_queries_ok"] or any(v["pages_ok"] for v in stats["platforms"].values())):
+if not (stats["hktpost_search_pages_ok"] or stats["edb"]["pages_ok"] or any(v["pages_ok"] for v in stats["platforms"].values())):
     raise RuntimeError("All source requests failed; refusing to overwrite dataset.")
-if not confirmed and not leads and not platforms:
+if not confirmed and not official and not platforms:
     stats["errors"].append("No qualifying current records; check source responses and filters.")
-all_jobs=confirmed+platforms+leads
+all_jobs=confirmed+official+platforms
 all_jobs.sort(key=lambda j:(0 if j.get("deadline") else 1,j.get("deadline") or "9999",j.get("school") or ""))
 output={"updated_at":dt.datetime.now(HK).strftime("%Y-%m-%d %H:%M HKT"),
-        "collection_note":"香港教席網按平台狀態及日期篩選；JobsDB、明報JUMP、CTgoodjobs直接檢索公開列表中的個別職位網址，但僅屬未核實線索。各網站可能限制存取，不能保證完整；新聞 RSS 亦僅作補充。",
+        "collection_note":"僅使用教育局、香港教席網、JobsDB、明報JUMP及CTgoodjobs。過期職位剔除；未公開截止日的第三方職位僅於可辨識近期刊登且來源列表仍可見時列示，並標為未核實。403/405代表未成功採集，不能宣稱全面。",
         "stats":stats, "jobs":all_jobs}
 DEST.parent.mkdir(parents=True,exist_ok=True)
 DEST.write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding="utf-8")
-print("Collected",len(confirmed),"HKTPost platform listings,",len(platforms),"platform listing leads, and",len(leads),"news leads")
+print("Collected",len(confirmed),"HKTPost platform listings and",len(platforms),"other platform leads")
 print("Source checks:",json.dumps(stats,ensure_ascii=False)[:1500])
