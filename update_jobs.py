@@ -21,6 +21,8 @@ SOURCES = [
     "https://www.hktpost.com/search/?level=%E4%B8%AD%E5%AD%B8&subject=%E4%B8%AD%E6%96%87",
     "https://www.hktpost.com/search/?level=%E5%B0%8F%E5%AD%B8&subject=%E6%99%AE%E9%80%9A%E8%A9%B1",
     "https://www.hktpost.com/search/?classification=%E6%95%99%E5%B8%AB&subject=%E4%B8%AD%E6%96%87",
+    "https://www.hktpost.com/search/?classification=%E6%95%99%E5%B8%AB&keyword=Chinese%20Teacher",
+    "https://www.hktpost.com/search/?classification=%E6%95%99%E5%B8%AB&keyword=Mandarin",
 ]
 def fetch(url, timeout=16):
     req = urllib.request.Request(url, headers=HEADERS)
@@ -61,9 +63,9 @@ def parse_hktpost(url, level):
     posted, deadline, status = date_after(lines, "發佈日期"), date_after(lines, "到期日"), after("狀態")
     if not title or not school or not posted or not deadline:
         raise ValueError("Incomplete vacancy record")
-    if not ("中文" in title or "中國語文" in title or "普通話" in title or "Chinese" in title):
+    if not RELEVANT.search(title):
         return None
-    if not ("教師" in title or "老師" in title or "教學助理" in title or "Teacher" in title or "teacher" in title):
+    if not TEACHING.search(title):
         return None
     if deadline < TODAY.isoformat():
         return None
@@ -125,21 +127,30 @@ PLATFORM_SEARCHES = {
   "https://hk.jobsdb.com/%E6%99%AE%E9%80%9A%E8%A9%B1%E6%95%99%E5%B8%AB-jobs",
   "https://hk.jobsdb.com/%E4%B8%AD%E5%9C%8B%E8%AA%9E%E6%96%87-jobs",
   "https://hk.jobsdb.com/%E4%B8%AD%E6%96%87%E7%A7%91%E6%95%99%E5%B8%AB-jobs",
+  "https://hk.jobsdb.com/chinese-teacher-jobs",
+  "https://hk.jobsdb.com/chinese-language-teacher-jobs",
+  "https://hk.jobsdb.com/mandarin-teacher-jobs",
+  "https://hk.jobsdb.com/chinese-teaching-assistant-jobs",
  ],
  "明報JUMP": [
   "https://jump.mingpao.com/m/job",
   "https://jump.mingpao.com/m/job/preferred/education/teacher",
   "https://jump.mingpao.com/job/search/Jobs?JobAreaID%5B0%5D=10-2&OrderIn=D&SortBy=1",
   "https://jump.mingpao.com/job/search/Jobs?JobAreaID%5B0%5D=10-0&OrderIn=D&SortBy=1",
+  "https://jump.mingpao.com/m/job?keyword=Chinese%20Teacher",
+  "https://jump.mingpao.com/m/job?keyword=Mandarin%20Teacher",
  ],
  "CTgoodjobs": [
   "https://jobs.ctgoodjobs.hk/zh/jobs/chinese-teacher-jobs",
   "https://www.ctgoodjobs.hk/Jobs?keyword=%E4%B8%AD%E6%96%87%E6%95%99%E5%B8%AB",
   "https://jobs.ctgoodjobs.hk/zh/jobs/mandarin-teacher-jobs",
+  "https://jobs.ctgoodjobs.hk/zh/jobs/chinese-language-teacher-jobs",
+  "https://jobs.ctgoodjobs.hk/zh/jobs/chinese-teaching-assistant-jobs",
  ],
 }
-RELEVANT = re.compile(r"中文|中國語文|普通話|Chinese teacher|Chinese language|Mandarin teacher",re.I)
-TEACHING = re.compile(r"教師|老師|教學助理|學位教師|代課|teacher|teaching assistant",re.I)
+RELEVANT = re.compile(r"中文|中國語文|中国语文|漢語|汉语|普通話|普通话|Chinese(?:\\s+language|\\s+literature|\\s+studies|\\s+as\\s+a\\s+(?:second|foreign)\\s+language)?|Mandarin|Putonghua|PTH",re.I)
+TEACHING = re.compile(r"教師|老师|老師|教學助理|教学助理|學位教師|代課|代课|teacher|instructor|educator|teaching assistant|supply teacher|substitute teacher|tutor",re.I)
+BILINGUAL_TITLES = re.compile(r"(?:Chinese|Mandarin|Putonghua|PTH).{0,65}(?:teacher|instructor|educator|teaching\\s+assistant|supply|substitute)|(?:teacher|instructor|educator|teaching\\s+assistant|supply|substitute).{0,65}(?:Chinese|Mandarin|Putonghua|PTH)",re.I)
 EXCLUDE = re.compile(r"幼稚園|幼兒園|幼教|playgroup|補習|補習社|教育中心|教學中心|課程中心|導師|tutor|tutorial|kindergarten|preschool|nursery",re.I)
 SCHOOL = re.compile(r"小學|中學|書院|學校|國際學校|college|school|academy",re.I)
 def individual_link(source,url):
@@ -176,11 +187,11 @@ def platform_jobs(stats):
                     for _ in range(3):
                         if parent.parent:parent=parent.parent
                     card=parent.get_text(" ",strip=True)[:850]
-                    if not RELEVANT.search(title) or not TEACHING.search(title):continue
+                    if not ((RELEVANT.search(title) and TEACHING.search(title)) or BILINGUAL_TITLES.search(title)):continue
                     if EXCLUDE.search(title):continue
                     # Screening: only titles indicating school education or nearby school context.
-                    if not (SCHOOL.search(title) or SCHOOL.search(card)):continue
-                    if EXCLUDE.search(card) and not SCHOOL.search(title):continue
+                    if not (SCHOOL.search(title) or SCHOOL.search(card) or BILINGUAL_TITLES.search(title)):continue
+                    if EXCLUDE.search(card) and not (SCHOOL.search(title) or BILINGUAL_TITLES.search(title)):continue
                     age=re.search(r"(?:Listed\s+)?(\d{1,2})\s*(?:d|days?)\s*ago|(?:刊登|發佈|發布)[^\d]{0,10}(\d{1,2})\s*天前",card,re.I)
                     hours=re.search(r"\b\d{1,2}\s*(?:hours?|hrs?|h)\s*ago|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen)\s+days?\s+ago|\b(?:one|two|three|four|five|six|seven|eight|nine|ten)\s+hours?\s+ago|(?:今天|今日|剛剛)",card,re.I)
                     # No explicit deadline -> require evidence that the live listing was posted <=14 days ago.
