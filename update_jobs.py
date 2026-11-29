@@ -233,7 +233,7 @@ def edb_jobs(stats):
                 if not TEACHING.search(title+" "+context):continue
                 if EXCLUDE.search(title+" "+context):continue
                 stats["edb"]["candidates"]+=1
-                match=re.search(r"(20\d{2})[年/-](\d{1,2})[月/-](\d{1,2})",context)
+                match=re.search(r"(?:截止(?:申請|日期|時間)?|報名截止)[^\d]{0,32}(20\d{2})[年/-](\d{1,2})[月/-](\d{1,2})",context)
                 if not match:continue
                 try:deadline=dt.date(*map(int,match.groups()))
                 except ValueError:continue
@@ -242,7 +242,7 @@ def edb_jobs(stats):
                 key=hashlib.sha256(href.encode()).hexdigest()[:14]
                 result[key]={"id":"edb-"+key,"school":"官立學校（請查看公告）","title":title[:160] or context[:160],
                   "level":"小学" if "小學" in context else "中学" if "中學" in context else "其他",
-                  "source":"教育局官方招聘索引 · 日期待核對","posted_at":"",
+                  "source":"教育局官方招聘索引 · 截止日期待複核","posted_at":"",
                   "deadline":deadline.isoformat(),"status":"索引列出","employment":"待核實",
                   "description":"教育局招聘索引連結；請核實日期究竟是否申請截止日期，以及公告正文。摘錄："+context[:400],
                   "url":href}
