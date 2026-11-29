@@ -14,6 +14,11 @@
 - 每天香港時間約 08:15 自動執行，也可在 Actions 手動 Run workflow。
 - 工作流執行 `python update_jobs.py`，更新 `data/jobs.json`；GitHub Pages 在檔案推送後發布新版網頁。
 
+## 中英文雙語關鍵詞
+- 中文：中文教師、中國語文、普通話、漢語、中文科、代課教師、教學助理。
+- English: Chinese Teacher, Chinese Language Teacher, Chinese Language and Literature Teacher, Mandarin Teacher, Putonghua Teacher, Primary Chinese Teacher, Secondary Chinese Teacher, Chinese Teaching Assistant, Supply / Substitute Chinese Teacher.
+- 搜索不依賴 Google；只查詢五個指定招聘網站中的公開列表。不同招聘平台可能不支持某些查詢網址，將在抓取統計內反映。
+
 ## 收錄原則
 - 聚焦中小學中文/中國語文/普通話教師及教學支援，包括全職、兼職、合約、代課；不以合約形式排除任何教師職位。
 - **已知截止日期早於香港當日的職位一律移除。**
