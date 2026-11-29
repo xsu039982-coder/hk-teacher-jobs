@@ -1,18 +1,21 @@
 {
-  "updated_at": "2026-11-29 12:01 HKT",
-  "collection_note": "香港教席網按平台狀態及日期篩選；JobsDB、明報JUMP、CTgoodjobs直接檢索公開列表中的個別職位網址，但僅屬未核實線索。各網站可能限制存取，不能保證完整；新聞 RSS 亦僅作補充。",
+  "updated_at": "2026-11-29 12:06 HKT",
+  "collection_note": "僅使用教育局、香港教席網、JobsDB、明報JUMP及CTgoodjobs。過期職位剔除；未公開截止日的第三方職位僅於可辨識近期刊登且來源列表仍可見時列示，並標為未核實。403/405代表未成功採集，不能宣稱全面。",
   "stats": {
     "hktpost_search_pages_ok": 4,
     "hktpost_listing_links": 24,
     "hktpost_details_ok": 8,
-    "news_queries_ok": 3,
     "errors": [
-      "News RSS: HTTP Error 429: Too Many Requests",
-      "News RSS: HTTP Error 429: Too Many Requests",
       "JobsDB all list pages unavailable",
       "明報JUMP all list pages unavailable",
       "CTgoodjobs all list pages unavailable"
     ],
+    "edb": {
+      "pages_ok": 3,
+      "candidates": 0,
+      "kept": 0,
+      "errors": []
+    },
     "platforms": {
       "JobsDB": {
         "pages_ok": 0,
@@ -58,7 +61,7 @@
       "posted_at": "2026-11-04",
       "deadline": "2026-11-30",
       "status": "平台列示開放",
-      "employment": "合約",
+      "employment": "全職/兼職",
       "description": "職位：1. 協助推行非華語學生支援工作，以提升學生中文聽、說、讀、寫能力。 2. 協助學校進行非華語學生融入校園的相關活動，促進學生跨文化交流與適應。 3. 為非華語學生提供課堂及課後輔導，跟進學生學習進度。；資格：1. 持有本港大學或其他認可院校頒授的學士學位，具教育文憑者優先。 2. 具備良好的中文及英文溝通能力。 3. 熱愛教育事業，有責任心、耐心及同理心。 4. 具備相關非華語學生工作經驗者優先考慮。 薪酬: 按資歷及工作經驗而定。；申請：有意者請具函履歷電郵至tpbps@tpbps.edu.hk，大埔浸信會公立學校校長收。 ✓ 大埔浸信會公立學校已經開通HKTPost帳號，TP申請直達學校後台及電郵 TP申請 申請人所提供之個人資料將予以保密，並僅用作招聘相關用途。未獲錄用者之資料，將於招募程序完成後予以銷毀。",
       "requirements": "1. 持有本港大學或其他認可院校頒授的學士學位，具教育文憑者優先。 2. 具備良好的中文及英文溝通能力。 3. 熱愛教育事業，有責任心、耐心及同理心。 4. 具備相關非華語學生工作經驗者優先考慮。 薪酬: 按資歷及工作經驗而定。",
       "application": "有意者請具函履歷電郵至tpbps@tpbps.edu.hk，大埔浸信會公立學校校長收。 ✓ 大埔浸信會公立學校已經開通HKTPost帳號，TP申請直達學校後台及電郵 TP申請 申請人所提供之個人資料將予以保密，並僅用作招聘相關用途。未獲錄用者之資料，將於招募程序完成後予以銷毀。",
