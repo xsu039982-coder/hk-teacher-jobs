@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-11-29 12:13 HKT",
+  "updated_at": "2026-11-29 12:18 HKT",
   "collection_note": "僅使用教育局、香港教席網、JobsDB、明報JUMP及CTgoodjobs。過期職位剔除；未公開截止日的第三方職位僅於可辨識近期刊登且來源列表仍可見時列示，並標為未核實。403/405代表未成功採集，不能宣稱全面。",
   "stats": {
-    "hktpost_search_pages_ok": 4,
-    "hktpost_listing_links": 24,
+    "hktpost_search_pages_ok": 6,
+    "hktpost_listing_links": 40,
     "hktpost_details_ok": 8,
     "errors": [
       "JobsDB all list pages unavailable",
@@ -25,7 +25,11 @@
           "HTTP Error 403: Forbidden https://hk.jobsdb.com/%E4%B8%AD%E6%96%87%E6%95%99%E5%B8%AB-jobs",
           "HTTP Error 403: Forbidden https://hk.jobsdb.com/%E6%99%AE%E9%80%9A%E8%A9%B1%E6%95%99%E5%B8%AB-jobs",
           "HTTP Error 403: Forbidden https://hk.jobsdb.com/%E4%B8%AD%E5%9C%8B%E8%AA%9E%E6%96%87-jobs",
-          "HTTP Error 403: Forbidden https://hk.jobsdb.com/%E4%B8%AD%E6%96%87%E7%A7%91%E6%95%99%E5%B8%AB-jobs"
+          "HTTP Error 403: Forbidden https://hk.jobsdb.com/%E4%B8%AD%E6%96%87%E7%A7%91%E6%95%99%E5%B8%AB-jobs",
+          "HTTP Error 403: Forbidden https://hk.jobsdb.com/chinese-teacher-jobs",
+          "HTTP Error 403: Forbidden https://hk.jobsdb.com/chinese-language-teacher-jobs",
+          "HTTP Error 403: Forbidden https://hk.jobsdb.com/mandarin-teacher-jobs",
+          "HTTP Error 403: Forbidden https://hk.jobsdb.com/chinese-teaching-assistant-jobs"
         ]
       },
       "明報JUMP": {
@@ -36,7 +40,9 @@
           "HTTP Error 403: Forbidden https://jump.mingpao.com/m/job",
           "HTTP Error 403: Forbidden https://jump.mingpao.com/m/job/preferred/education/teacher",
           "HTTP Error 403: Forbidden https://jump.mingpao.com/job/search/Jobs?JobAreaID%5B0%5D=10-2&OrderIn=D&SortBy=1",
-          "HTTP Error 403: Forbidden https://jump.mingpao.com/job/search/Jobs?JobAreaID%5B0%5D=10-0&OrderIn=D&SortBy=1"
+          "HTTP Error 403: Forbidden https://jump.mingpao.com/job/search/Jobs?JobAreaID%5B0%5D=10-0&OrderIn=D&SortBy=1",
+          "HTTP Error 403: Forbidden https://jump.mingpao.com/m/job?keyword=Chinese%20Teacher",
+          "HTTP Error 403: Forbidden https://jump.mingpao.com/m/job?keyword=Mandarin%20Teacher"
         ]
       },
       "CTgoodjobs": {
@@ -46,7 +52,9 @@
         "errors": [
           "HTTP Error 405: Not Allowed https://jobs.ctgoodjobs.hk/zh/jobs/chinese-teacher-jobs",
           "HTTP Error 404: Not Found https://www.ctgoodjobs.hk/Jobs?keyword=%E4%B8%AD%E6%96%87%E6%95%99%E5%B8%AB",
-          "HTTP Error 405: Not Allowed https://jobs.ctgoodjobs.hk/zh/jobs/mandarin-teacher-jobs"
+          "HTTP Error 405: Not Allowed https://jobs.ctgoodjobs.hk/zh/jobs/mandarin-teacher-jobs",
+          "HTTP Error 405: Not Allowed https://jobs.ctgoodjobs.hk/zh/jobs/chinese-language-teacher-jobs",
+          "HTTP Error 405: Not Allowed https://jobs.ctgoodjobs.hk/zh/jobs/chinese-teaching-assistant-jobs"
         ]
       }
     }
