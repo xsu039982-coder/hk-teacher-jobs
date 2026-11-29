@@ -1,6 +1,11 @@
 name: Refresh HK Chinese teacher leads
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'update_jobs.py'
+      - '.github/workflows/daily.yml'
   schedule:
     - cron: '15 0 * * *'
   workflow_dispatch:
