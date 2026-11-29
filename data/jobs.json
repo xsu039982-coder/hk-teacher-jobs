@@ -1,33 +1,124 @@
 {
-  "updated_at": "2026-11-29（人工核對香港教席網頁面；非自動採集結果）",
-  "collection_note": "以下為今日檢查香港教席網頁面後確認平台顯示「開放」的職位，仍須向學校核實；自動採集首次成功執行後會覆蓋本清單。",
+  "updated_at": "2026-11-29 11:56 HKT",
+  "collection_note": "香港教席網招聘頁直接讀取並按平台開放狀態、到期日篩選；Google News 僅提供未核實線索。JobsDB及教育局未直接完整採集。",
   "stats": {
-    "manual_seed": 2
+    "hktpost_search_pages_ok": 4,
+    "hktpost_listing_links": 24,
+    "hktpost_details_ok": 8,
+    "news_queries_ok": 5,
+    "errors": []
   },
   "jobs": [
     {
-      "id": "hktpost-176830",
+      "id": "hktpost-856d9cff34d9eb",
+      "school": "大埔浸信會公立學校",
+      "title": "合約非華語中文支援老師 (全職 / 兼職)",
+      "level": "其他",
+      "source": "香港教席網 · 平台列示開放（須向學校確認）",
+      "posted_at": "2026-11-04",
+      "deadline": "2026-11-30",
+      "status": "平台列示開放",
+      "employment": "合約",
+      "description": "職位：1. 協助推行非華語學生支援工作，以提升學生中文聽、說、讀、寫能力。 2. 協助學校進行非華語學生融入校園的相關活動，促進學生跨文化交流與適應。 3. 為非華語學生提供課堂及課後輔導，跟進學生學習進度。；資格：1. 持有本港大學或其他認可院校頒授的學士學位，具教育文憑者優先。 2. 具備良好的中文及英文溝通能力。 3. 熱愛教育事業，有責任心、耐心及同理心。 4. 具備相關非華語學生工作經驗者優先考慮。 薪酬: 按資歷及工作經驗而定。；申請：有意者請具函履歷電郵至tpbps@tpbps.edu.hk，大埔浸信會公立學校校長收。 ✓ 大埔浸信會公立學校已經開通HKTPost帳號，TP申請直達學校後台及電郵 TP申請 申請人所提供之個人資料將予以保密，並僅用作招聘相關用途。未獲錄用者之資料，將於招募程序完成後予以銷毀。",
+      "requirements": "1. 持有本港大學或其他認可院校頒授的學士學位，具教育文憑者優先。 2. 具備良好的中文及英文溝通能力。 3. 熱愛教育事業，有責任心、耐心及同理心。 4. 具備相關非華語學生工作經驗者優先考慮。 薪酬: 按資歷及工作經驗而定。",
+      "application": "有意者請具函履歷電郵至tpbps@tpbps.edu.hk，大埔浸信會公立學校校長收。 ✓ 大埔浸信會公立學校已經開通HKTPost帳號，TP申請直達學校後台及電郵 TP申請 申請人所提供之個人資料將予以保密，並僅用作招聘相關用途。未獲錄用者之資料，將於招募程序完成後予以銷毀。",
+      "url": "https://www.hktpost.com/post?id=174922"
+    },
+    {
+      "id": "hktpost-004488f76b90d1",
       "school": "基督教聖約教會堅樂小學",
       "title": "全職合約教師(中文科，能教授普通話或音樂優先考慮)",
       "level": "小学",
       "source": "香港教席網 · 平台列示開放（須向學校確認）",
       "posted_at": "2026-11-28",
       "deadline": "2026-12-08",
+      "status": "平台列示開放",
       "employment": "合約",
-      "description": "要求：持有本地大學學位（或同等學歷）或教育文憑；須通過《基本法及香港國安法》測試及性罪行定罪紀錄查核。申請：電郵應徵信及履歷至 mcchgps@hgps.edu.hk，或郵寄九龍觀塘秀茂坪秀明道77號。",
+      "description": "職位：全職合約教師(中文科，能教授普通話或音樂優先考慮) 到職日期︰2026年12月7日到任。；資格：認同辦學理念，具團體合作精神。 需持有本地大學學位(或同等學歷)或教育文憑﹔ 應徵者必須認同本校之教育理念、通過《性罪行定罪紀錄查核》及《基本法及香港國安法》測試取得合格成績。；申請：申請人請繕應徵信及履歷，電郵(mcchgps@hgps.edu.hk)或郵寄九龍觀塘秀茂坪秀明道77號基督教聖約教會堅樂小學。 ✓ 基督教聖約教會堅樂小學已經開通HKTPost帳號，TP申請直達學校後台及電郵 TP申請 (申請人所提供的資料將在完成招聘程序後銷毀)",
+      "requirements": "認同辦學理念，具團體合作精神。 需持有本地大學學位(或同等學歷)或教育文憑﹔ 應徵者必須認同本校之教育理念、通過《性罪行定罪紀錄查核》及《基本法及香港國安法》測試取得合格成績。",
+      "application": "申請人請繕應徵信及履歷，電郵(mcchgps@hgps.edu.hk)或郵寄九龍觀塘秀茂坪秀明道77號基督教聖約教會堅樂小學。 ✓ 基督教聖約教會堅樂小學已經開通HKTPost帳號，TP申請直達學校後台及電郵 TP申請 (申請人所提供的資料將在完成招聘程序後銷毀)",
       "url": "https://www.hktpost.com/post?id=176830"
     },
     {
-      "id": "hktpost-174922",
-      "school": "大埔浸信會公立學校",
-      "title": "合約非華語中文支援老師 (全職 / 兼職)",
-      "level": "小学",
+      "id": "hktpost-178190e79f04f0",
+      "school": "穆斯林幼稚園",
+      "title": "非華語中文助理教師",
+      "level": "其他",
       "source": "香港教席網 · 平台列示開放（須向學校確認）",
-      "posted_at": "2026-11-04",
-      "deadline": "2026-11-30",
-      "employment": "合約",
-      "description": "持有認可學士學位，具教育文憑者優先（未列為絕對必要）；須具良好中文及英文溝通能力。申請：具函履歷電郵至 tpbps@tpbps.edu.hk，校長收。",
-      "url": "https://www.hktpost.com/post?id=174922"
+      "posted_at": "2026-11-02",
+      "deadline": "2026-12-15",
+      "status": "平台列示開放",
+      "employment": "待核實",
+      "description": "職位：半職 (上午班) 協助教授和照顧非華語幼兒 協助進行分組活動 協助製作教材、教具 協助佈置 協助校務、校園佈置、大型活動...等 能處理一般文書；資格：持幼兒教育證書(CE)或以上學歷 持「性罪行定罪紀錄」查核 懂流利中、英文語文能力 熟識中、英文輸入法及電腦操作 具支援非華語學童學習中文經驗 具愛心、富責任感、耐性和教學熱誠 具急救證書；申請：有意應徵者請將求職信連同履歷電郵至 jjayuen@yahoo.com.hk 或 傳真 2116 0763。 ✓ 穆斯林幼稚園已經開通HKTPost帳號，TP申請直達學校後台及電郵 TP申請 申請人所提供之個人資料將予以保密，並僅用作招聘相關用途。未獲錄用者之資料，將於招募程序完成後予以銷毀。",
+      "requirements": "持幼兒教育證書(CE)或以上學歷 持「性罪行定罪紀錄」查核 懂流利中、英文語文能力 熟識中、英文輸入法及電腦操作 具支援非華語學童學習中文經驗 具愛心、富責任感、耐性和教學熱誠 具急救證書",
+      "application": "有意應徵者請將求職信連同履歷電郵至 jjayuen@yahoo.com.hk 或 傳真 2116 0763。 ✓ 穆斯林幼稚園已經開通HKTPost帳號，TP申請直達學校後台及電郵 TP申請 申請人所提供之個人資料將予以保密，並僅用作招聘相關用途。未獲錄用者之資料，將於招募程序完成後予以銷毀。",
+      "url": "https://www.hktpost.com/post?id=174368"
+    },
+    {
+      "id": "lead-19941d15fc20de",
+      "school": "學校待核實",
+      "title": "TSA小三中文科錯別字一覽 教師拆解成因教改善方法切勿盲目死抄 - 香港01",
+      "level": "其他",
+      "source": "新聞搜尋線索 · 未核實",
+      "posted_at": "",
+      "deadline": "",
+      "description": "新聞搜尋結果，不代表學校仍在招聘；請打開來源核實招聘日期、資格及申請方法。",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE91MnRIeV95ZUpBZEt3SUUwSHRhRFJ1aGtGNjBKYkhBdlNTU2laTklFRE5GeFVHbXlQMUpPZlVxa0lCT1Rvd21sU1hReEdudw?oc=5"
+    },
+    {
+      "id": "lead-ae1f7277e8f900",
+      "school": "學校待核實",
+      "title": "復旦大學與中大成立語文教學聯盟| 香港中文大學傳訊及公共關係處 - CUHK Communications and Public Relations Office",
+      "level": "其他",
+      "source": "新聞搜尋線索 · 未核實",
+      "posted_at": "",
+      "deadline": "",
+      "description": "新聞搜尋結果，不代表學校仍在招聘；請打開來源核實招聘日期、資格及申請方法。",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNN1YzWE1idlAxTlprV1dJSnl2M1VVX1lzcm9YNXNNN3VBcnJFRXZXd1ZqaUhVVkdTTmR6NnlJeXFKOG5pOWR0OFdzZ2JVamIzSENOV1NyMmVXeVZpQUZqeFRaODA1TktTNzlnNFJjQ282azUtb2swY2tlc3hBa1BxQWpELVpPa3kxUy05M0ZxZGRGQkVremQ2MXhoN3NGWV9qSUdXWmROSVZMNG5R?oc=5"
+    },
+    {
+      "id": "lead-3420d4f68ca35b",
+      "school": "學校待核實",
+      "title": "香港普通話教師總會與全港普通話教師義工聯盟公益教學成果展演圓滿舉行 - www.hkcna.hk",
+      "level": "其他",
+      "source": "新聞搜尋線索 · 未核實",
+      "posted_at": "",
+      "deadline": "",
+      "description": "新聞搜尋結果，不代表學校仍在招聘；請打開來源核實招聘日期、資格及申請方法。",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5mdnA3SmRWTjBISVJNdFNubnA0YW5NRHViWFNtTE9Pd3Vwelp6MXdwZ3BjQzI1eUt2aUZ2djF6Qml6UDhiY3pkN1FiSzBtbEs5YmNLWjFoWGxkdmRwY1E4ODNNY05KR3pIMGZQdEVfNA?oc=5"
+    },
+    {
+      "id": "lead-c896217d393017",
+      "school": "學校待核實",
+      "title": "TSA小三中文科錯別字一覽 教師拆解成因教改善方法切勿盲目死抄 - 香港01",
+      "level": "其他",
+      "source": "新聞搜尋線索 · 未核實",
+      "posted_at": "",
+      "deadline": "",
+      "description": "新聞搜尋結果，不代表學校仍在招聘；請打開來源核實招聘日期、資格及申請方法。",
+      "url": "https://news.google.com/rss/articles/CBMipwNBVV95cUxPX3lJcVozZDk2cEtUT2dyUEF2SlhNdE1CNHBmazhQZDZhQjUwcTV5c3J3TnkwdUJMQTgwZW9CRUljc1Z3UUNiekFZUzlsc2otZVFRS205cmhOeVBxRGtSbWxXS3piRGJQUk9pcjFnOWhFaDNXSTBHcXlyV2F3MjZRX0dsRTVsd3NGck80M1pvZS1sMzMyNGdNbUhQa1E2bE5VUjViTlZMMDh2Y0UydnVuQjZyR2hySDA2X1lwQlJsUUZOYnBTaG50Y1dydkVWYU4yN0YxMjNHTmd6YTJLYk5zQldYM2N4SXBsVFNaaWs3MDJBQ0RzaUVOSld0OU9ZMEpYZVBTZDhxQXloZDNZMjJNM25DZnZJX0NEdnp5R3piSFppUEJmMUdzVDB4V0N5UjQ3eUxaMUN6SVhJaUhjZDNmWTljN3ZnczB5bmpjUDd0RUktSmtJelVwbloyZzZiUWRWQTA4Wms4TlppeVdIOERDdmFQYmhGdVdjNnlobTFDX2ZWVTZmNDFKclFuRVJ2Z0tGNEFNU0VXRGlXSXBITGxvVXpQeWhOWmc?oc=5"
+    },
+    {
+      "id": "lead-2f415f75433ac6",
+      "school": "學校待核實",
+      "title": "香港的幼稚園普通話教師Full Time 職位 - 11 月 2026 - Jobsdb Hong Kong",
+      "level": "其他",
+      "source": "新聞搜尋線索 · 未核實",
+      "posted_at": "",
+      "deadline": "",
+      "description": "新聞搜尋結果，不代表學校仍在招聘；請打開來源核實招聘日期、資格及申請方法。",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQT1VjYmxBRXExeVFxOWo0NXRocVRVQWM5TlFjbVdYVGRwWVRLNG5GY0NIX1dSaG5jYXhGLTlPN3F2TDRJX1BaTVNtTnRxRHNJc1gtZTRFdHZKUkx3X1F5Ynk4aHUzVzF6Yk1KcFVMOC1sMFJtSHpXb09WZ3lkdEdxZHVPTENGQnppNFFhUHZCcjhzUjVMdm16bHhHanBvX214WFBRejV3NVJHdFJkejRTUzF3?oc=5"
+    },
+    {
+      "id": "lead-10529d580a4f94",
+      "school": "學校待核實",
+      "title": "葵青區青衣的中文老師Full Time 職位 - 11 月 2026 - Jobsdb Hong Kong",
+      "level": "其他",
+      "source": "新聞搜尋線索 · 未核實",
+      "posted_at": "",
+      "deadline": "",
+      "description": "新聞搜尋結果，不代表學校仍在招聘；請打開來源核實招聘日期、資格及申請方法。",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQRnd4NmNTQ3FzMURfVUFZQzhrOE9RMlBXaTNQajYxLU4zX1pGbUUwclhyakx4SjNXTnlSZWpHT3RBSGtXNEppQTFoX1Nrd3FCaXEtVG9WVTJuVFlKTUtNblpiekZPS2lRTWs2QUVoOGtnWVV4WlRtYk80OGUxcC1RSkQxb3RwTlVPeDd6LW9sbm5GQkVoQkwwX1BfUzdrMVZZUGpFbllTYVZEZHV1NFRJSUd0d01tYTIzYndheVJKcVEwcGRY?oc=5"
     }
   ]
 }
