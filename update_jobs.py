@@ -182,7 +182,7 @@ def platform_jobs(stats):
                     if not (SCHOOL.search(title) or SCHOOL.search(card)):continue
                     if EXCLUDE.search(card) and not SCHOOL.search(title):continue
                     age=re.search(r"(?:Listed\s+)?(\d{1,2})\s*(?:d|days?)\s*ago|(?:刊登|發佈|發布)[^\d]{0,10}(\d{1,2})\s*天前",card,re.I)
-                    hours=re.search(r"\b\d{1,2}\s*(?:hours?|hrs?|h)\s*ago|(?:今天|今日|剛剛)",card,re.I)
+                    hours=re.search(r"\b\d{1,2}\s*(?:hours?|hrs?|h)\s*ago|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen)\s+days?\s+ago|\b(?:one|two|three|four|five|six|seven|eight|nine|ten)\s+hours?\s+ago|(?:今天|今日|剛剛)",card,re.I)
                     # No explicit deadline -> require evidence that the live listing was posted <=14 days ago.
                     if not hours and not age:continue
                     if age and int(next(x for x in age.groups() if x))>14:continue
@@ -199,7 +199,7 @@ def platform_jobs(stats):
                       "level":"小学" if re.search(r"小學|primary",title+" "+card,re.I) else "中学" if re.search(r"中學|secondary",title+" "+card,re.I) else "其他",
                       "source":name+" · 列表線索（未核實開放）",
                       "platform":name,"posted_at":"","first_seen":TODAY.isoformat(),
-                      "deadline":"","status":"未核實","employment":"待核實",
+                      "deadline":"","status":"未核實","employment":("全職/兼職" if re.search(r"全職.{0,12}兼職|full.time.{0,10}part.time",title,re.I) else "兼職" if re.search(r"兼職|part.time",title+" "+card,re.I) else "代課" if re.search(r"代課|supply|substitute",title+" "+card,re.I) else "全職" if re.search(r"全職|full.time",title+" "+card,re.I) else "合約" if re.search(r"合約|contract",title+" "+card,re.I) else "待核實"),
                       "description":"招聘網站近期列表中發現的個別職位，截止日期未公布，無法保證仍可申請。請到原始職位核實。"
                       +" 檢索片段："+card[:340],"url":target
                     }
