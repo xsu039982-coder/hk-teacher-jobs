@@ -78,7 +78,7 @@ def parse_hktpost(url, level):
         return None
     if status != "開放":
         return None
-    if re.search(r"補習|導師|中心|課後|興趣班", title):
+    if re.search(r"補習|導師|中心|課後|興趣班|幼稚園|幼兒園|kindergarten|preschool", title, re.I) or re.search(r"幼稚園|幼兒園", school):
         return None
     desc = section(lines, "職位描述", {"要求","申請方法","到職日期","申請數據"})
     req = section(lines, "要求", {"申請方法","申請數據","到職日期"})
@@ -138,7 +138,7 @@ def news_leads(stats):
                 link=(item.findtext("link") or "").strip()
                 if not link or not re.search(r"中文|中國語文|普通話|Chinese|Mandarin",title,re.I):
                     continue
-                if not re.search(r"教|教師|老師|teacher|招聘|職位",title,re.I):
+                if not re.search(r"招聘|聘請|職位空缺|vacanc|hiring|recruit|jobs?\b|職位招聘",title,re.I):
                     continue
                 key=hashlib.sha256(link.encode()).hexdigest()[:14]
                 leads[key]={"id":"lead-"+key,"school":"學校待核實","title":title[:160],
