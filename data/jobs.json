@@ -1,25 +1,33 @@
 {
-  "updated_at": "2026-11-29 03:49 UTC",
+  "updated_at": "2026-11-29（人工核對香港教席網頁面；非自動採集結果）",
+  "collection_note": "以下為今日檢查香港教席網頁面後確認平台顯示「開放」的職位，仍須向學校核實；自動採集首次成功執行後會覆蓋本清單。",
+  "stats": {
+    "manual_seed": 2
+  },
   "jobs": [
     {
-      "id": "lead-c896217d393017",
-      "school": "学校待核实",
-      "title": "TSA小三中文科錯別字一覽 教師拆解成因教改善方法切勿盲目死抄 - 香港01",
-      "level": "其他",
-      "source": "新闻搜索线索 · 未核实",
-      "deadline": "",
-      "description": "搜索发现的线索，非正式招聘公告。须点击来源，核实学校、岗位、截止日期和申请办法。",
-      "url": "https://news.google.com/rss/articles/CBMipwNBVV95cUxPX3lJcVozZDk2cEtUT2dyUEF2SlhNdE1CNHBmazhQZDZhQjUwcTV5c3J3TnkwdUJMQTgwZW9CRUljc1Z3UUNiekFZUzlsc2otZVFRS205cmhOeVBxRGtSbWxXS3piRGJQUk9pcjFnOWhFaDNXSTBHcXlyV2F3MjZRX0dsRTVsd3NGck80M1pvZS1sMzMyNGdNbUhQa1E2bE5VUjViTlZMMDh2Y0UydnVuQjZyR2hySDA2X1lwQlJsUUZOYnBTaG50Y1dydkVWYU4yN0YxMjNHTmd6YTJLYk5zQldYM2N4SXBsVFNaaWs3MDJBQ0RzaUVOSld0OU9ZMEpYZVBTZDhxQXloZDNZMjJNM25DZnZJX0NEdnp5R3piSFppUEJmMUdzVDB4V0N5UjQ3eUxaMUN6SVhJaUhjZDNmWTljN3ZnczB5bmpjUDd0RUktSmtJelVwbloyZzZiUWRWQTA4Wms4TlppeVdIOERDdmFQYmhGdVdjNnlobTFDX2ZWVTZmNDFKclFuRVJ2Z0tGNEFNU0VXRGlXSXBITGxvVXpQeWhOWmc?oc=5"
+      "id": "hktpost-176830",
+      "school": "基督教聖約教會堅樂小學",
+      "title": "全職合約教師(中文科，能教授普通話或音樂優先考慮)",
+      "level": "小学",
+      "source": "香港教席網 · 平台列示開放（須向學校確認）",
+      "posted_at": "2026-11-28",
+      "deadline": "2026-12-08",
+      "employment": "合約",
+      "description": "要求：持有本地大學學位（或同等學歷）或教育文憑；須通過《基本法及香港國安法》測試及性罪行定罪紀錄查核。申請：電郵應徵信及履歷至 mcchgps@hgps.edu.hk，或郵寄九龍觀塘秀茂坪秀明道77號。",
+      "url": "https://www.hktpost.com/post?id=176830"
     },
     {
-      "id": "lead-19941d15fc20de",
-      "school": "学校待核实",
-      "title": "TSA小三中文科錯別字一覽 教師拆解成因教改善方法切勿盲目死抄 - 香港01",
-      "level": "其他",
-      "source": "新闻搜索线索 · 未核实",
-      "deadline": "",
-      "description": "搜索发现的线索，非正式招聘公告。须点击来源，核实学校、岗位、截止日期和申请办法。",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE91MnRIeV95ZUpBZEt3SUUwSHRhRFJ1aGtGNjBKYkhBdlNTU2laTklFRE5GeFVHbXlQMUpPZlVxa0lCT1Rvd21sU1hReEdudw?oc=5"
+      "id": "hktpost-174922",
+      "school": "大埔浸信會公立學校",
+      "title": "合約非華語中文支援老師 (全職 / 兼職)",
+      "level": "小学",
+      "source": "香港教席網 · 平台列示開放（須向學校確認）",
+      "posted_at": "2026-11-04",
+      "deadline": "2026-11-30",
+      "employment": "合約",
+      "description": "持有認可學士學位，具教育文憑者優先（未列為絕對必要）；須具良好中文及英文溝通能力。申請：具函履歷電郵至 tpbps@tpbps.edu.hk，校長收。",
+      "url": "https://www.hktpost.com/post?id=174922"
     }
   ]
 }
