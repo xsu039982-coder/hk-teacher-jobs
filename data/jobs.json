@@ -1,15 +1,25 @@
 {
-  "updated_at": "2026-11-23 (初始示例，仅一个经搜索核对的官方公告)",
+  "updated_at": "2026-11-29 03:49 UTC",
   "jobs": [
     {
-      "id": "edb-haipa-20261127",
-      "school": "海壩街官立小學",
-      "title": "中文／普通話臨時教師",
-      "level": "小学",
-      "source": "教育局官方公告",
-      "deadline": "2026-11-27",
-      "description": "官立小学非公务员教学职位；请核对完整聘用资格、合约日期及投递程序。",
-      "url": "https://www.edb.gov.hk/attachment/en/about-edb/info/recruitment/Government-Schools/%28HGSPGS%29Recruitment%20adv%20of%20temp%20teacher%20Chi_GPS_r.pdf"
+      "id": "lead-c896217d393017",
+      "school": "学校待核实",
+      "title": "TSA小三中文科錯別字一覽 教師拆解成因教改善方法切勿盲目死抄 - 香港01",
+      "level": "其他",
+      "source": "新闻搜索线索 · 未核实",
+      "deadline": "",
+      "description": "搜索发现的线索，非正式招聘公告。须点击来源，核实学校、岗位、截止日期和申请办法。",
+      "url": "https://news.google.com/rss/articles/CBMipwNBVV95cUxPX3lJcVozZDk2cEtUT2dyUEF2SlhNdE1CNHBmazhQZDZhQjUwcTV5c3J3TnkwdUJMQTgwZW9CRUljc1Z3UUNiekFZUzlsc2otZVFRS205cmhOeVBxRGtSbWxXS3piRGJQUk9pcjFnOWhFaDNXSTBHcXlyV2F3MjZRX0dsRTVsd3NGck80M1pvZS1sMzMyNGdNbUhQa1E2bE5VUjViTlZMMDh2Y0UydnVuQjZyR2hySDA2X1lwQlJsUUZOYnBTaG50Y1dydkVWYU4yN0YxMjNHTmd6YTJLYk5zQldYM2N4SXBsVFNaaWs3MDJBQ0RzaUVOSld0OU9ZMEpYZVBTZDhxQXloZDNZMjJNM25DZnZJX0NEdnp5R3piSFppUEJmMUdzVDB4V0N5UjQ3eUxaMUN6SVhJaUhjZDNmWTljN3ZnczB5bmpjUDd0RUktSmtJelVwbloyZzZiUWRWQTA4Wms4TlppeVdIOERDdmFQYmhGdVdjNnlobTFDX2ZWVTZmNDFKclFuRVJ2Z0tGNEFNU0VXRGlXSXBITGxvVXpQeWhOWmc?oc=5"
+    },
+    {
+      "id": "lead-19941d15fc20de",
+      "school": "学校待核实",
+      "title": "TSA小三中文科錯別字一覽 教師拆解成因教改善方法切勿盲目死抄 - 香港01",
+      "level": "其他",
+      "source": "新闻搜索线索 · 未核实",
+      "deadline": "",
+      "description": "搜索发现的线索，非正式招聘公告。须点击来源，核实学校、岗位、截止日期和申请办法。",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE91MnRIeV95ZUpBZEt3SUUwSHRhRFJ1aGtGNjBKYkhBdlNTU2laTklFRE5GeFVHbXlQMUpPZlVxa0lCT1Rvd21sU1hReEdudw?oc=5"
     }
   ]
 }
