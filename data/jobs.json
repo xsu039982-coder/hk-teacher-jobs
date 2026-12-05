@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-04 09:05 HKT",
+  "updated_at": "2026-12-05 15:44 HKT",
   "collection_note": "僅使用教育局、香港教席網、JobsDB、明報JUMP及CTgoodjobs。過期職位剔除；未公開截止日的第三方職位僅於可辨識近期刊登且來源列表仍可見時列示，並標為未核實。403/405代表未成功採集，不能宣稱全面。",
   "stats": {
     "hktpost_search_pages_ok": 6,
-    "hktpost_listing_links": 42,
-    "hktpost_details_ok": 10,
+    "hktpost_listing_links": 70,
+    "hktpost_details_ok": 20,
     "errors": [
       "JobsDB all list pages unavailable",
       "明報JUMP all list pages unavailable",
@@ -89,6 +89,36 @@
       "requirements": "持有學士學位資歷，熟悉中英文電腦文書處理，處事主動、盡責及有效率，能支援老師工作。持有中國語文學士學位者優先考慮。 \t應徵者必須通過「基本法及香港國安法測試」及「性罪行定罪紀錄查核」要求。 \t請將申請信及履歷，於2026年12月10日前電郵recruit@skhbbss.edu.hk。電郵主旨需註明申請之職位名稱。 \t請把所有附件合併成一個PDF提交，否則該求職信將有機會不予處理。 \t請在履歷列出其他能兼教的科目(如有)。",
       "application": "請將申請信及履歷，於2026年12月10日前電郵recruit@skhbbss.edu.hk。電郵主旨需註明申請之職位名稱。 ✓ 聖公會白約翰會督中學已經開通HKTPost帳號，TP申請直達學校後台及電郵 TP申請 申請人之資料絶對保密並只用作有關招聘事宜",
       "url": "https://www.hktpost.com/post?id=177082"
+    },
+    {
+      "id": "hktpost-51cda30b751bf0",
+      "school": "漢鼎書院",
+      "title": "Secondary School Chinese Teacher",
+      "level": "其他",
+      "source": "香港教席網 · 平台列示開放（須向學校確認）",
+      "posted_at": "2026-12-04",
+      "deadline": "2027-03-31",
+      "status": "平台列示開放",
+      "employment": "待核實",
+      "description": "職位：主要職責 Job Responsibilities 教學與課程實施 Teaching and Curriculum Delivery ·       ● 依據 IBDP 與 A-Level 中文課程綱要（語言與文學 / 文學）規劃並教授中文課，涵蓋閱讀、寫作、口語、聽力及文學賞析等學習領域。 Plan and deliver Chinese lessons in line with the IBDP and A-Level Chinese curricula (Language & Literature / Literature), covering reading, writing, speaking, listening, and literary appreciation. ·       ● 設計差異化教學與分層任務，照顧不同語言背景與程度的學生，包括以中文為附加語言（CAL）的學習者。 Provide differentiated instruction and tiered tasks for students of varying language backgrounds and levels, including learners for whom Chinese is an additional language (CAL). ·       ● 採用探究式、情境化與真實語用導向的教學策略，培養學生的批判性思維、文本分析與跨文化理解能力。 Use inquiry-based, contextualised, and authentic-language-ori；資格：任職要求 Qualifications and Requirements 學歷與語言背景 Academic and Language Background ·       ● 持有漢語言文學、語言學或相關領域學士學位；國際教育或中文教學碩士優先。 Bachelor's degree in Chinese Language & Literature, Linguistics, or a related field required; a Master's in international education or Chinese teaching preferred. ·       ● 中文為母語水平；英語可作為工作語言。 Native fluency in Chinese; English as a working language. 專業資格與經驗 Professional Qualifications and Experience ·       ● 持有相關教學證書（如 PGDE / PGCE / 教師資格證）；具 IBDP 及/或 A-Level 中文教學與評估經驗者優先（雙軌兼備者優先）。 Relevant teaching certification (e.g. PGDE / PGCE / teaching qualification) required; IBDP and/or A-Level Chinese teaching and assessment experience preferred (dual-track experience advantage；申請：有意應徵者請將求職信連同履歷，透過系統遞交，或電郵至 hr@hanacademy.edu.hk。 ✓ 漢鼎書院已經開通HKTPost帳號，TP申請直達學校後台及電郵 TP申請 申",
+      "requirements": "任職要求 Qualifications and Requirements 學歷與語言背景 Academic and Language Background ·       ● 持有漢語言文學、語言學或相關領域學士學位；國際教育或中文教學碩士優先。 Bachelor's degree in Chinese Language & Literature, Linguistics, or a related field required; a Master's in international education or Chinese teaching preferred. ·       ● 中文為母語水平；英語可作為工作語言。 Native fluency in Chinese; English as a working language. 專業資格與經驗 Professional Qualifications and Experience ·       ● 持有相關教學證書（如 PGDE / PGCE / 教師資格證）；具 IBDP 及/或 A-Level 中文教學與評估經驗者優先（雙軌兼備者優先）。 Relevant teaching certification (e.g. PGDE / PGCE / teaching qualification) required; IBDP and/or A-Level Chinese teaching and assessment experience preferred (dual-track experience advantage",
+      "application": "有意應徵者請將求職信連同履歷，透過系統遞交，或電郵至 hr@hanacademy.edu.hk。 ✓ 漢鼎書院已經開通HKTPost帳號，TP申請直達學校後台及電郵 TP申請 申請人所提供之個人資料將予以保密，並僅用作招聘相關用途。未獲錄用者之資料，將於招募程序完成後予以銷毀。",
+      "url": "https://www.hktpost.com/post?id=177442"
+    },
+    {
+      "id": "hktpost-92d1896ee56379",
+      "school": "漢鼎書院",
+      "title": "Assistant Teacher of Chinese",
+      "level": "其他",
+      "source": "香港教席網 · 平台列示開放（須向學校確認）",
+      "posted_at": "2026-12-04",
+      "deadline": "2027-03-31",
+      "status": "平台列示開放",
+      "employment": "待核實",
+      "description": "職位：主要職責 Job Responsibilities 教學與學習支援 Teaching and Learning Support ● 在學科主任的指導下，承擔部分教學工作；協助中文科主教師規劃及備製 IBDP、A‑Level 與校本中文課程的教學材料、教具，並安排課堂佈置。 Under the guidance of the Subject head, the post holder shall deliver some teaching, and assist the Lead Chinese Teacher in planning and preparing teaching materials and teaching aids, as well as organising classroom setup for IBDP, A‑Level and school-based Chinese curricula. ● 於課堂中提供小組與個別支援，照顧不同語言背景與程度的學生，包括以中文為附加語言（CAL）的學習者。 Provide small-group and individual support in class for students of varying language backgrounds and levels, including learners for whom Chinese is an additional language (CAL). ● 配合主教師實施差異化教學與分層任務，協助學生完成練習、作業與口語、寫作實踐。 Support the lea；資格：任職要求 Qualifications and Requirements 學歷與語言背景 Academic and Language Background ● 持有學士學位；教育、幼兒教育、中文或相關領域優先。 Bachelor's degree required; Education, Early Childhood Education, Chinese Studies, or a related field preferred. ● 中文（普通話）為母語或近母語水準，並具備流利的英語口語及書寫能力。 Native or near-native fluency in Mandarin Chinese, with fluent spoken and written English. 專業資格與經驗 Professional Qualifications and Experience ● 持有相關教學證書（如適用）；具國際學校、雙語或沉浸式語言教學經驗者優先。 Relevant teaching certification where applicable; experience in international, bilingual, or immersion language settings is preferred. ● 具 1 年以上與學生相處的教學或助教經驗（3 年以上優先）。 1+ year of teaching or teaching-assistant experience with students (3+ years preferred). 技能與素質 S；申請：有意應徵者請將求職信連同履歷，透過系統遞交，或電郵至 hr@hanacademy.edu.hk。 ✓ 漢鼎書院已經開通HKTPost帳號，TP申請直達學校後台及電郵 TP申請 申",
+      "requirements": "任職要求 Qualifications and Requirements 學歷與語言背景 Academic and Language Background ● 持有學士學位；教育、幼兒教育、中文或相關領域優先。 Bachelor's degree required; Education, Early Childhood Education, Chinese Studies, or a related field preferred. ● 中文（普通話）為母語或近母語水準，並具備流利的英語口語及書寫能力。 Native or near-native fluency in Mandarin Chinese, with fluent spoken and written English. 專業資格與經驗 Professional Qualifications and Experience ● 持有相關教學證書（如適用）；具國際學校、雙語或沉浸式語言教學經驗者優先。 Relevant teaching certification where applicable; experience in international, bilingual, or immersion language settings is preferred. ● 具 1 年以上與學生相處的教學或助教經驗（3 年以上優先）。 1+ year of teaching or teaching-assistant experience with students (3+ years preferred). 技能與素質 S",
+      "application": "有意應徵者請將求職信連同履歷，透過系統遞交，或電郵至 hr@hanacademy.edu.hk。 ✓ 漢鼎書院已經開通HKTPost帳號，TP申請直達學校後台及電郵 TP申請 申請人所提供之個人資料將予以保密，並僅用作招聘相關用途。未獲錄用者之資料，將於招募程序完成後予以銷毀。",
+      "url": "https://www.hktpost.com/post?id=177444"
     }
   ]
 }
